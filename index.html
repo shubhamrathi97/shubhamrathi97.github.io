@@ -3,182 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shubham Rathi - Senior Software Engineer</title>
-<meta name="description" content="Shubham Rathi is a Senior Software Engineer in Bengaluru building scalable backend systems with Python, Golang and AWS.">
+<title>Shubham Rathi - Backend Engineer</title>
+<meta name="description" content="Shubham Rathi builds scalable backend systems with Python, Golang and AWS. Senior Software Engineer at Cyberhaven, Bengaluru.">
 <meta name="author" content="Shubham Rathi">
-<meta property="og:title" content="Shubham Rathi - Senior Software Engineer">
-<meta property="og:description" content="Scalable backend systems with Python, Golang and AWS.">
-<meta property="og:image" content="images/shubham.jpg">
+<meta property="og:title" content="Shubham Rathi - Backend Engineer">
+<meta property="og:description" content="I build backend systems that hold up at scale.">
+<meta property="og:image" content="https://shubhamrathi97.github.io/images/shubham.jpg">
 <meta name="google-site-verification" content="ggBIdFyggxecIM-90wS-FVOQPzPMdi2Yr4mDWoE1JFA" />
 <link rel="shortcut icon" type="image/png" href="images/header/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f6f5f1;--surface:#ffffff;--fg:#181816;--muted:#5f5f58;--line:#e3e1d9;
-  --accent:#2457d6;--accent-soft:#e6edfc;--hero-a:#0f1b3d;--hero-b:#1d3a8a;
+  --bg:#0b0d12;--bg2:#10131a;--card:#141822;--line:#232838;--fg:#e9ebf1;--muted:#9097a8;--dim:#6b7285;
+  --accent:#6ea8ff;--accent2:#a78bfa;--ok:#4ade80;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0e0f12;--surface:#16181d;--fg:#ecece6;--muted:#9c9d96;--line:#262932;
-  --accent:#8db4ff;--accent-soft:#1a2440;--hero-a:#0a1226;--hero-b:#14285f;
+@media (prefers-color-scheme:light){:root{
+  --bg:#f7f7f4;--bg2:#efeee9;--card:#ffffff;--line:#e2e1da;--fg:#15171c;--muted:#565b66;--dim:#7d828c;
+  --accent:#2456d4;--accent2:#6d4ed8;--ok:#15803d;
 }}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:56px}
-nav b{font-weight:650}
-nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0;font-size:.92rem}
-nav ul a{color:var(--muted)}nav ul a:hover{color:var(--fg);text-decoration:none}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;letter-spacing:-.02em}.logo span{color:var(--accent)}
+nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:.92rem;color:var(--muted)}
+nav ul a:hover{color:var(--fg)}
+.nav-cta{font-size:.88rem;font-weight:600;padding:7px 16px;border-radius:999px;background:var(--fg);color:var(--bg)}
 
-.hero{background:linear-gradient(135deg,var(--hero-a),var(--hero-b));color:#fff;padding:72px 0 64px}
-.hero .wrap{display:flex;gap:40px;align-items:center;flex-wrap:wrap}
-.hero img{width:168px;height:168px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.25);box-shadow:0 12px 40px rgba(0,0,0,.35)}
-.hero h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.15;margin:0 0 8px;letter-spacing:-.02em}
-.hero .tag{font-size:1.15rem;opacity:.92;margin:0 0 6px}
-.hero .loc{opacity:.7;margin:0 0 22px;font-size:.95rem}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:96px 0 88px}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:720px;height:720px;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 28%,transparent),transparent 65%);filter:blur(20px);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 30% 40%,#000 10%,transparent 70%);opacity:.45;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.4fr .8fr;gap:48px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted);border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:999px;margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.035em;margin:0 0 20px;font-weight:800}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:560px;margin:0 0 30px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:9px 18px;border-radius:999px;font-size:.92rem;font-weight:550;border:1px solid rgba(255,255,255,.4);color:#fff}
-.btn.primary{background:#fff;color:#0f1b3d;border-color:#fff}
-.btn:hover{text-decoration:none;opacity:.88}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:12px;font-weight:600;font-size:.95rem;border:1px solid var(--line);background:var(--card);transition:transform .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:0}
+.portrait{position:relative;justify-self:center}
+.portrait img{width:280px;height:280px;border-radius:28px;object-fit:cover;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.35);transform:rotate(2deg)}
+.portrait .chip{position:absolute;font-size:.8rem;padding:7px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25);white-space:nowrap}
+.portrait .c1{left:-36px;top:28px}.portrait .c2{right:-28px;bottom:36px}
 
-.x{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
-.stat b{display:block;font-size:1.6rem;letter-spacing:-.02em;color:var(--accent)}
-.stat span{color:var(--muted);font-size:.88rem}
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 10px}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);letter-spacing:-.025em;line-height:1.15;margin:0 0 14px}
+.sub{color:var(--muted);max-width:620px;margin:0 0 40px}
 
-section{padding:56px 0 8px}
-h2{font-size:1.5rem;letter-spacing:-.01em;margin:0 0 22px}
-p{margin:0 0 14px}
+/* what I do */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pillar{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.pillar .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem;background:color-mix(in srgb,var(--accent) 16%,transparent);margin-bottom:16px}
+.pillar h3{margin:0 0 8px;font-size:1.1rem}
+.pillar p{margin:0;color:var(--muted);font-size:.95rem}
 
-.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:28px}
-.job{position:relative;margin-bottom:30px}
-.job::before{content:"";position:absolute;left:-36px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
-.job h3{margin:0;font-size:1.1rem}
-.job .co{color:var(--accent);font-weight:600}
-.job .meta{color:var(--muted);font-size:.88rem;margin:2px 0 8px}
-.job ul{margin:0;padding-left:18px}.job li{margin:5px 0}
+/* featured work */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fcard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden;transition:border-color .2s,transform .2s}
+.fcard:hover{border-color:var(--accent);transform:translateY(-3px)}
+.fcard .tag{font-size:.75rem;color:var(--dim);margin-bottom:10px;display:block}
+.fcard h3{margin:0 0 10px;font-size:1.2rem;letter-spacing:-.01em}
+.fcard p{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+.metric{font-size:2rem;font-weight:800;letter-spacing:-.03em;margin:0 0 4px}
+.stack{display:flex;flex-wrap:wrap;gap:6px}
+.stack span{font-size:.76rem;padding:3px 9px;border-radius:6px;background:var(--bg2);color:var(--muted);border:1px solid var(--line)}
+.fcard.wide{grid-column:span 2}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card h4{margin:0 0 10px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:7px}
-.chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 11px;font-size:.85rem;font-weight:550}
+/* open source */
+.repos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.repo{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transition:border-color .2s,transform .2s}
+.repo:hover{border-color:var(--accent);transform:translateY(-3px)}
+.repo .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--dim);font-size:.8rem}
+.repo h4{margin:0 0 8px;font-size:1rem;color:var(--accent)}
+.repo p{margin:0 0 14px;color:var(--muted);font-size:.9rem;flex:1}
+.lang{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;color:var(--muted)}
+.lang i{width:10px;height:10px;border-radius:50%}
+.more{margin-top:26px;display:inline-flex;gap:8px;color:var(--accent);font-weight:600}
 
-.edu{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
-.edu h3{margin:0 0 4px;font-size:1.05rem}
-.edu .meta{color:var(--muted);font-size:.9rem}
+/* career */
+.career{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.role .when{font-size:.78rem;color:var(--dim)}
+.role h4{margin:6px 0 2px;font-size:1.05rem}
+.role .title{color:var(--muted);font-size:.88rem;margin:0 0 10px}
+.role p{margin:0;font-size:.88rem;color:var(--muted)}
+.role.now{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
 
-footer{margin-top:56px;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media (max-width:640px){nav ul{display:none}.hero{padding:48px 0 56px}.hero .wrap{gap:24px}.hero img{width:120px;height:120px}}
+/* recognition */
+.rec{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ritem{border-left:2px solid var(--accent);padding:4px 0 4px 16px}
+.ritem b{display:block;margin-bottom:2px}
+.ritem span{color:var(--muted);font-size:.9rem}
+
+/* toolbox */
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools span{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:.9rem}
+
+/* cta */
+.cta{text-align:center;padding:96px 0}
+.cta h2{font-size:clamp(2rem,5vw,3rem)}
+.cta .btns{justify-content:center;margin-top:24px}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}.portrait{justify-self:start;order:-1}
+  .portrait img{width:180px;height:180px}.portrait .chip{display:none}
+  .pillars,.repos,.rec{grid-template-columns:1fr 1fr}.career{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  nav ul{display:none}.hero{padding:56px 0}
+  .pillars,.repos,.rec,.career,.feature{grid-template-columns:1fr}.fcard.wide{grid-column:auto}
+  section{padding:64px 0}
+}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <b>Shubham Rathi</b>
-  <ul><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li></ul>
+  <a class="logo" href="#">shubham<span>.</span>rathi</a>
+  <ul><li><a href="#work">Work</a></li><li><a href="#opensource">Open source</a></li><li><a href="#career">Career</a></li><li><a href="#recognition">Recognition</a></li></ul>
+  <a class="nav-cta" href="https://www.linkedin.com/in/shubhamrathi97/">Let's talk</a>
 </div></nav>
 
 <header class="hero"><div class="wrap">
-  <img src="images/shubham.jpg" alt="Shubham Rathi">
   <div>
-    <h1>Shubham Rathi</h1>
-    <p class="tag">Senior Software Engineer · Python, Golang, AWS</p>
-    <p class="loc">Bengaluru, Karnataka, India</p>
+    <span class="badge"><i></i>Senior Software Engineer at Cyberhaven</span>
+    <h1>I build backend systems that <span class="grad">hold up at scale.</span></h1>
+    <p class="lead">Hi, I'm Shubham, a backend engineer in Bengaluru. For 5+ years I've designed microservices in Python, Golang and AWS for products used by hundreds of enterprise customers.</p>
     <div class="btns">
-      <a class="btn primary" href="https://www.linkedin.com/in/shubhamrathi97/" rel="me">LinkedIn</a>
-      <a class="btn" href="https://github.com/shubhamrathi97" rel="me">GitHub</a>
+      <a class="btn primary" href="#work">See my work →</a>
+      <a class="btn" href="https://github.com/shubhamrathi97">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/shubhamrathi97/">LinkedIn</a>
       <a class="btn" href="https://bit.ly/SRresume">Resume</a>
     </div>
   </div>
+  <div class="portrait">
+    <img src="images/shubham.jpg" alt="Shubham Rathi">
+    <div class="chip c1 mono">go build ./...  ✓</div>
+    <div class="chip c2 mono">1M+ emails / day</div>
+  </div>
 </div></header>
 
-<main class="wrap">
+<main>
 
-<section id="about">
-  <h2>About</h2>
-  <p>Senior Software Engineer with 5+ years of experience architecting and scaling high-impact backend systems for enterprise clients. I specialise in microservices architecture using Python, Golang and AWS, delivering solutions that drive measurable efficiency and performance.</p>
-</section>
-
-<section id="experience">
-  <h2>Experience</h2>
-  <div class="timeline">
-
-    <div class="job">
-      <h3>Senior Software Engineer · <span class="co">Cyberhaven</span></h3>
-      <p class="meta">Jul 2025 – Present · Remote</p>
-      <ul><li>Building the backend for the Data Security Posture Management (DSPM) engine, in Go and Kubernetes.</li></ul>
-    </div>
-
-    <div class="job">
-      <h3>Senior Software Engineer · <span class="co">Bird</span></h3>
-      <p class="meta">Apr 2024 – Mar 2025 · Remote</p>
-      <ul>
-        <li>Built a customizable co-pilot for Bird CRM, cutting update requests by 70% and raising user efficiency by 35% for 200+ enterprise customers.</li>
-        <li>Automated Western Union's Salesforce migration to Bird CRM with event-driven Golang and DynamoDB microservices, processing over 1M emails a day.</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <h3>Backend Engineer, SDE-1 to SDE-2 · <span class="co">Plivo</span></h3>
-      <p class="meta">Apr 2021 – Mar 2024 · Remote</p>
-      <ul>
-        <li>Built and scaled 10+ backend microservices for PlivoCX, an omnichannel cloud contact center covering WhatsApp, chat, email and voice, with Salesforce and Zendesk integrations.</li>
-        <li>Set up Prometheus and Grafana alerting, cutting issue detection time by 50%.</li>
-        <li>Designed an RBAC system and an Elasticsearch-based conversation search.</li>
-        <li>Promoted from SDE-1 to SDE-2; recognised with the Hi-Five and Applaud awards.</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <h3>Software Engineer · <span class="co">Tata Consultancy Services</span></h3>
-      <p class="meta">Oct 2019 – Apr 2021 · Pune</p>
-      <ul>
-        <li>Built ETL pipelines and REST APIs on Hadoop for Deutsche Bank's Anti-Financial Crime team, handling 100+ GB from 15+ financial sources.</li>
-        <li>Awarded Star of the Quarter and On The Spot for on-time delivery.</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <h3>Early roles</h3>
-      <p class="meta">2015 – 2017</p>
-      <ul>
-        <li><b>RedCarpetUp</b>, Full Stack Developer Intern: lending management software, a debt collection tool and an Aadhaar eSign API.</li>
-        <li><b>Techshanty</b>, Tech Lead and Intern: led a team of interns, shipped version 2 of a travel companion platform, and set up CI/CD and intrusion detection.</li>
-      </ul>
-    </div>
-
+<section id="about"><div class="wrap">
+  <p class="eyebrow">What I do</p>
+  <h2>Backend that is fast, observable and secure.</h2>
+  <p class="sub">I like problems where the data is large, the traffic is real and the system has to keep running.</p>
+  <div class="pillars">
+    <div class="pillar"><div class="ic">⚙️</div><h3>Distributed systems</h3><p>Event-driven microservices in Go and Python, on AWS, Docker and Kubernetes.</p></div>
+    <div class="pillar"><div class="ic">📈</div><h3>Observability</h3><p>Prometheus and Grafana alerting that catches problems before customers do.</p></div>
+    <div class="pillar"><div class="ic">🛡️</div><h3>Data and security</h3><p>Data security posture, RBAC, large ETL pipelines and search with Elasticsearch.</p></div>
   </div>
-</section>
+</div></section>
 
-<section id="skills">
-  <h2>Skills</h2>
-  <div class="grid">
-    <div class="card"><h4>Languages</h4><div class="chips"><span class="chip">Python</span><span class="chip">Golang</span><span class="chip">TypeScript</span><span class="chip">SQL</span></div></div>
-    <div class="card"><h4>Frameworks</h4><div class="chips"><span class="chip">Flask</span><span class="chip">FastAPI</span><span class="chip">gRPC</span></div></div>
-    <div class="card"><h4>Databases</h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">DynamoDB</span><span class="chip">Elasticsearch</span><span class="chip">Redis</span></div></div>
-    <div class="card"><h4>Cloud and DevOps</h4><div class="chips"><span class="chip">AWS</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">CI/CD</span></div></div>
-    <div class="card"><h4>Architecture</h4><div class="chips"><span class="chip">Microservices</span><span class="chip">Event-driven</span><span class="chip">REST</span></div></div>
-    <div class="card"><h4>Monitoring</h4><div class="chips"><span class="chip">Prometheus</span><span class="chip">Grafana</span></div></div>
+<section id="work"><div class="wrap">
+  <p class="eyebrow">Featured work</p>
+  <h2>Selected projects</h2>
+  <p class="sub">A mix of product work at scale and things I built from scratch.</p>
+  <div class="feature">
+    <div class="fcard wide">
+      <span class="tag mono">Bird · CRM</span>
+      <p class="metric grad">−70% update requests</p>
+      <h3>Customizable co-pilot for Bird CRM</h3>
+      <p>Let 200+ enterprise and SME customers tailor the CRM themselves, raising user efficiency by 35%. I also automated Western Union's migration from Salesforce, moving 100+ email templates and handling over 1M emails a day.</p>
+      <div class="stack"><span>Golang</span><span>Ruby</span><span>DynamoDB</span><span>Elasticsearch</span><span>gRPC</span><span>AWS</span></div>
+    </div>
+    <div class="fcard">
+      <span class="tag mono">Plivo · PlivoCX</span>
+      <p class="metric grad">10+ services</p>
+      <h3>Omnichannel cloud contact center</h3>
+      <p>Built and scaled the backend for WhatsApp, chat, email and voice, with Salesforce and Zendesk integrations, an RBAC system and conversation search. Alerting cut issue detection time by 50%.</p>
+      <div class="stack"><span>Python</span><span>Flask</span><span>Elasticsearch</span><span>Prometheus</span><span>n8n</span></div>
+    </div>
+    <div class="fcard">
+      <span class="tag mono">Research · Healthcare AI</span>
+      <p class="metric grad">90% accuracy</p>
+      <h3>Clinical Decision Support System</h3>
+      <p>AI-based early disease prediction with treatment recommendations, plus face recognition patient identification (95% accuracy) on a PostgreSQL vector database. Published in IJITEE (Scopus indexed).</p>
+      <div class="stack"><span>Python</span><span>OpenCV</span><span>scikit-learn</span><span>Django</span><span>React Native</span></div>
+    </div>
+    <div class="fcard">
+      <span class="tag mono">Blockchain</span>
+      <h3>MediChain</h3>
+      <p>A blockchain track-and-trace system for the pharmaceutical supply chain, built to reduce counterfeit drug risk.</p>
+      <div class="stack"><span>Hyperledger Fabric</span><span>PHP</span></div>
+    </div>
+    <div class="fcard">
+      <span class="tag mono">Hardware · IoT</span>
+      <h3>WiBin, smart waste collection</h3>
+      <p>Won 1st place among 200+ projects at Savishkar IFAST 2015 and among 50+ at the CII YI MP Tech Innovation Challenge 2016.</p>
+      <div class="stack"><span>IoT</span><span>Embedded</span></div>
+    </div>
   </div>
-</section>
+</div></section>
 
-<section id="education">
-  <h2>Education</h2>
-  <div class="edu">
-    <h3>B.E. and M.Tech dual degree, Computer Science</h3>
-    <p class="meta">Rajiv Gandhi Proudyogiki Vishwavidyalaya · 2014 – 2019</p>
-    <p style="margin:10px 0 0">Research in ML-powered clinical decision support (90% accuracy) and face recognition (95% accuracy). Pride of University award for academic excellence.</p>
+<section id="opensource"><div class="wrap">
+  <p class="eyebrow">Open source</p>
+  <h2>On GitHub</h2>
+  <p class="sub">Side projects and experiments. Click any card to open the repository.</p>
+  <div class="repos">
+    <a class="repo" href="https://github.com/shubhamrathi97/language-expert"><div class="top"><span class="mono">repo</span><span>↗</span></div><h4>language-expert</h4><p>AI Chrome extension that fixes grammar, improves sentences and writes replies in regional languages.</p><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span></a>
+    <a class="repo" href="https://github.com/shubhamrathi97/song-data-management-api"><div class="top"><span class="mono">repo</span><span>↗</span></div><h4>song-data-management-api</h4><p>REST API for storing, searching and managing song metadata.</p><span class="lang"><i style="background:#3572A5"></i>Python</span></a>
+    <a class="repo" href="https://github.com/shubhamrathi97/REST-API-GO"><div class="top"><span class="mono">repo</span><span>↗</span></div><h4>REST-API-GO</h4><p>A REST API written in Go.</p><span class="lang"><i style="background:#00ADD8"></i>Go</span></a>
+    <a class="repo" href="https://github.com/shubhamrathi97/Django_API"><div class="top"><span class="mono">repo</span><span>↗</span></div><h4>Django_API</h4><p>RESTful API with Django REST Framework to manage company details.</p><span class="lang"><i style="background:#3572A5"></i>Python</span></a>
+    <a class="repo" href="https://github.com/shubhamrathi97/Flask-FullTextSearch"><div class="top"><span class="mono">repo</span><span>↗</span></div><h4>Flask-FullTextSearch</h4><p>Full-text search built with Flask.</p><span class="lang"><i style="background:#e34c26"></i>HTML</span></a>
+    <a class="repo" href="https://github.com/shubhamrathi97/hackerearth-game-react"><div class="top"><span class="mono">repo</span><span>↗</span></div><h4>hackerearth-game-react</h4><p>A small browser game built in React.</p><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span></a>
   </div>
-</section>
+  <a class="more" href="https://github.com/shubhamrathi97?tab=repositories">See all repositories →</a>
+</div></section>
+
+<section id="career"><div class="wrap">
+  <p class="eyebrow">Career</p>
+  <h2>Where I've worked</h2>
+  <p class="sub">Product companies and enterprise consulting, mostly remote.</p>
+  <div class="career">
+    <div class="role now"><span class="when mono">2025 – now</span><h4>Cyberhaven</h4><p class="title">Senior Software Engineer</p><p>Building the backend for the DSPM product from scratch.</p></div>
+    <div class="role"><span class="when mono">2024 – 2025</span><h4>Bird</h4><p class="title">Senior Software Engineer, L3</p><p>CRM co-pilot and enterprise migrations.</p></div>
+    <div class="role"><span class="when mono">2021 – 2024</span><h4>Plivo</h4><p class="title">Backend Engineer, SDE-2</p><p>PlivoCX contact center microservices.</p></div>
+    <div class="role"><span class="when mono">2019 – 2021</span><h4>TCS</h4><p class="title">Software Engineer</p><p>ETL for Deutsche Bank's Anti-Financial Crime team.</p></div>
+  </div>
+</div></section>
+
+<section id="recognition"><div class="wrap">
+  <p class="eyebrow">Recognition</p>
+  <h2>Awards and writing</h2>
+  <div class="rec" style="margin-top:30px">
+    <div class="ritem"><b>Hi-Five and Applause awards</b><span>Plivo, for backend optimisation and performance work</span></div>
+    <div class="ritem"><b>Star of the Quarter, Hall of Fame, On-the-Spot</b><span>Tata Consultancy Services</span></div>
+    <div class="ritem"><b>Pride of University</b><span>RGPV, from the Vice-Chancellor</span></div>
+    <div class="ritem"><b>Published paper</b><span>Data-Driven Clinical Decision Support System, IJITEE Vol 8, Issue 11</span></div>
+    <div class="ritem"><b>Microsoft Azure Fundamentals</b><span>Certified</span></div>
+    <div class="ritem"><b>B.E. + M.Tech, Computer Science</b><span>RGPV, 2014 – 2019</span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <p class="eyebrow">Toolbox</p>
+  <h2>What I work with</h2>
+  <div class="tools" style="margin-top:26px">
+    <span>Go</span><span>Python</span><span>TypeScript</span><span>SQL</span><span>FastAPI</span><span>Flask</span><span>Django</span><span>Echo</span><span>gRPC</span><span>PostgreSQL</span><span>DynamoDB</span><span>Redis</span><span>Elasticsearch</span><span>ClickHouse</span><span>AWS</span><span>GCP</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span><span>Prometheus</span><span>Grafana</span><span>Datadog</span><span>LangChain</span><span>React</span>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2>Building something at scale? <span class="grad">Let's talk.</span></h2>
+  <p class="sub" style="margin:0 auto">I'm always happy to chat about backend architecture, distributed systems and data security.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://www.linkedin.com/in/shubhamrathi97/">Message on LinkedIn</a>
+    <a class="btn" href="https://github.com/shubhamrathi97">Follow on GitHub</a>
+  </div>
+</div></section>
 
 </main>
 
 <footer><div class="wrap">
-  <span>&copy; Shubham Rathi</span>
+  <span>© Shubham Rathi · Bengaluru, India</span>
   <span><a href="https://www.linkedin.com/in/shubhamrathi97/">LinkedIn</a> · <a href="https://github.com/shubhamrathi97">GitHub</a></span>
 </div></footer>
 
